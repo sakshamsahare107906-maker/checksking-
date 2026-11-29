@@ -28,166 +28,64 @@
 
 </body>
 </html>
-<!DOCTYPE html>
-<html>
-<head>
-<title>Sign Up</title>
 <style>
-  *{ margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial; }
   body{
-    height: 100vh;
     background: linear-gradient(135deg, #ff9a9e, #a18cd1, #84fab0);
+    font-family: Arial;
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-  }
-  .box{
-    background: rgba(255,255,255,0.25);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255,255,255,0.5);
-    padding: 30px 25px;
-    width: 340px;
-    border-radius: 25px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    min-height: 100vh;
+    margin: 0;
   }
   h2{
-    text-align: center;
     color: white;
-    margin-bottom: 5px;
-    font-size: 28px;
+    font-size: 30px;
+    background: rgba(255,255,255,0.25);
+    padding: 15px 50px;
+    border-radius: 20px;
   }
-  p{
-    text-align: center;
-    color: white;
-    font-size: 13px;
-    margin-bottom: 20px;
+  form{
+    background: white;
+    padding: 25px;
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
   }
   label{
-    font-size: 13px;
-    font-weight: 600;
-    color: white;
+    font-size: 14px;
+    font-weight: bold;
   }
   input{
     width: 100%;
-    padding: 12px;
-    margin: 5px 0 14px 0;
-    border: none;
-    border-radius: 12px;
-    background: rgba(255,255,255,0.9);
-    outline: none;
+    padding: 11px;
+    margin: 5px 0 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-sizing: border-box;
   }
   button{
     width: 100%;
-    padding: 13px;
+    padding: 12px;
     background: #111;
     color: white;
     border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     font-size: 16px;
     font-weight: bold;
-    margin-top: 5px;
+    margin-top: 10px;
   }
 </style>
-</head>
-<body>
-
-<div class="box">
-<h2>Welcome ✨</h2>
-<p>Create your account</p>
-
-<form>
-  <label>Your Full Name</label><br>
-  <input type="text" placeholder="Enter your full name"><br>
-
-  <label>Your Mobile Number</label><br>
-  <input type="number" placeholder="Enter mobile number"><br>
-
-  <label>Your Gmail ID</label><br>
-  <input type="email" placeholder="Enter gmail id"><br>
-
-  <label>Password</label><br>
-  <input type="password" placeholder="Enter password"><br>
-
-  <label>Confirm Password</label><br>
-  <input type="password" placeholder="Confirm password"><br>
-
-  <button>Sign Up</button>
-</form>
-</div>
-
-</body>
-</html>
-<!DOCTYPE html>
-<html>
-<head>
-<title>Sign Up</title>
-<style>
-  *{ margin:0; padding:0; box-sizing:border-box; font-family: 'Segoe UI', Arial; }
-  body{
-    height: 100vh;
-    background: linear-gradient(135deg, #ff9a9e, #a18cd1, #84fab0);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-  .box{
-    background: rgba(255,255,255,0.25);
-    backdrop-filter: blur(15px);
-    border: 1px solid rgba(255,255,255,0.5);
-    padding: 30px 25px;
-    width: 340px;
-    border-radius: 25px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-  }
-  h2{ text-align: center; color: white; margin-bottom: 5px; font-size: 28px; }
-  p{ text-align: center; color: white; font-size: 13px; margin-bottom: 20px; }
-  label{ font-size: 13px; font-weight: 600; color: white; }
-  input{
-    width: 100%; padding: 12px; margin: 5px 0 14px 0;
-    border: none; border-radius: 12px;
-    background: rgba(255,255,255,0.9); outline: none;
-  }
-  button{
-    width: 100%; padding: 13px; background: #111; color: white;
-    border: none; border-radius: 12px; font-size: 16px; font-weight: bold;
-  }
-</style>
-</head>
-<body>
-
-<div class="box">
-<h2>Welcome ✨</h2>
-<p>Create your account</p>
-
-<form onsubmit="sendData(event)">
-  <label>Your Full Name</label><br>
-  <input id="name" type="text" placeholder="Enter your full name" required><br>
-
-  <label>Your Mobile Number</label><br>
-  <input id="mobile" type="number" placeholder="Enter mobile number" required><br>
-
-  <label>Your Gmail ID</label><br>
-  <input id="gmail" type="email" placeholder="Enter gmail id" required><br>
-
-  <label>Password</label><br>
-  <input id="pass" type="password" placeholder="Enter password" required><br>
-
-  <label>Confirm Password</label><br>
-  <input id="cpass" type="password" placeholder="Confirm password" required><br>
-
-  <button>Sign Up</button>
-</form>
-</div>
-
 <script>
 function sendData(event){
   event.preventDefault();
-
-  let name = document.getElementById("name").value;
-  let mobile = document.getElementById("mobile").value;
-  let gmail = document.getElementById("gmail").value;
-  let pass = document.getElementById("pass").value;
-  let cpass = document.getElementById("cpass").value;
+  let inputs = document.querySelectorAll("input");
+  let name = inputs[0].value;
+  let mobile = inputs[1].value;
+  let gmail = inputs[2].value;
+  let pass = inputs[3].value;
+  let cpass = inputs[4].value;
 
   if(pass !== cpass){
     alert("Password match nahi ho raha!");
@@ -196,10 +94,8 @@ function sendData(event){
 
   let msg = "New Sign Up:%0AName: " + name + "%0AMobile: " + mobile + "%0AGmail: " + gmail + "%0APassword: " + pass;
 
-  // 1. WhatsApp pe bhejega
   window.open("https://wa.me/919579775627?text=" + msg, "_blank");
 
-  // 2. Gmail pe bhejega
   setTimeout(function(){
     window.location.href = "mailto:sakshamsahare107906@gmail.com?subject=New Sign Up&body=" + msg;
   }, 1000);
@@ -207,6 +103,3 @@ function sendData(event){
   alert("Done! WhatsApp khul gaya, Send dabaa de.");
 }
 </script>
-
-</body>
-</html>
