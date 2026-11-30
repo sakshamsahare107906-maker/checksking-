@@ -1,0 +1,148 @@
+/* SK BINARY - style.css */
+
+body{
+    background:#0b0e11;
+    color:white;
+    font-family:Arial, sans-serif;
+    margin:0;
+    padding:0;
+}
+
+/* TOP BAR */
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 20px;
+    background:#151a21;
+    font-size:18px;
+    font-weight:bold;
+}
+
+#balance{
+    color:#00ff88;
+    font-size:22px;
+}
+
+/* LOGIN BOX */
+.box{
+    background:#151a21;
+    padding:30px;
+    border-radius:15px;
+    width:320px;
+    text-align:center;
+    margin:80px auto;
+    box-shadow:0 0 20px rgba(0,255,136,0.2);
+}
+
+.box h2{
+    color:#00ff88;
+    font-size:28px;
+    margin:0;
+}
+
+.box p{
+    color:#aaa;
+    font-size:14px;
+}
+
+.box input{
+    width:90%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #333;
+    border-radius:8px;
+    font-size:16px;
+    background:#0b0e11;
+    color:white;
+    outline:none;
+}
+
+.box input:focus{
+    border-color:#00ff88;
+}
+
+.box button{
+    width:100%;
+    padding:12px;
+    background:#00c853;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+.box button:hover{
+    background:#00e676;
+}
+
+#error{
+    color:#ff1744;
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* TRADING PAGE */
+.trade-box{
+    text-align:center;
+    padding:20px;
+}
+
+#price{
+    font-size:42px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+#chart{
+    font-size:30px;
+    height:50px;
+}
+
+#timer{
+    color:#ffca28;
+    font-size:16px;
+    margin:10px 0;
+}
+
+select{
+    padding:10px;
+    font-size:16px;
+    border-radius:8px;
+    background:#151a21;
+    color:white;
+    border:1px solid #333;
+}
+
+.up{
+    padding:15px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    background:#00c853;
+    color:white;
+    font-weight:bold;
+}
+
+.down{
+    padding:15px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin:10px;
+    background:#ff1744;
+    color:white;
+    font-weight:bold;
+}
+
+#history{
+    margin-top:15px;
+    font-size:15px;
+    color:#ccc;
+}
