@@ -54,3 +54,76 @@
 <script src="script.js"></script>
 </body>
 </html>
+// script.js - Simple wala, isme koi galti nahi hai
+
+function login(){
+  let u = document.getElementById('username').value;
+  let p = document.getElementById('password').value;
+
+  if(u === "admin" && p === "admin@123"){
+    alert("Login Ho Gaya!");
+    window.location.href = "trading.html";
+  } else {
+    document.getElementById('error').innerText = "Wrong Username or Password!";
+  }
+}
+
+let price = 100;
+let balance = 10000;
+let active = false;
+
+setInterval(function(){
+  let priceBox = document.getElementById('price');
+  if(priceBox == null) return;
+
+  let change = (Math.random() - 0.48) * 1.2;
+  price = price + change;
+  priceBox.innerText = price.toFixed(2);
+},1000);
+
+function trade(dir){
+  if(active){
+    alert("Ek trade chal rahi hai!");
+    return;
+  }
+
+  let amt = parseInt(document.getElementById('amount').value);
+  if(amt > balance){
+    alert("Balance kam hai!");
+    return;
+  }
+
+  active = true;
+
+  // Amount Decrease - Yahi main kaam hai
+  balance = balance - amt;
+  document.getElementById('balance').innerText = balance;
+
+  let entry = price;
+  let left = 5;
+
+  let timer = setInterval(function(){
+    document.getElementById('timer').innerText = "Trade: " + dir + " | Time: " + left + "s";
+    left--;
+
+    if(left < 0){
+      clearInterval(timer);
+      active = false;
+
+      let win = false;
+      if(dir == 'UP' && price > entry) win = true;
+      if(dir == 'DOWN' && price < entry) win = true;
+
+      if(win){
+        let profit = amt * 1.8;
+        balance = balance + profit;
+        document.getElementById('balance').innerText = balance;
+        document.getElementById('history').innerHTML = "<div>" + dir + " WIN +₹" + (profit - amt) + "</div>" + document.getElementById('history').innerHTML;
+      } else {
+        document.getElementById('history').innerHTML = "<div>" + dir + " LOSS -₹" + amt + "</div>" + document.getElementById('history').innerHTML;
+      }
+
+      document.getElementById('timer').innerText = "No Active Trade";
+    }
+  },1000);
+}
