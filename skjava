@@ -1,25 +1,35 @@
-// SK BINARY - script.js
+// SK BINARY - script.js - Amount Decrease Wala
 
-// 1. LOGIN LOGIC
+// ========== FIRST PAGE - LOGIN ==========
 function login(){
   let u = document.getElementById('username').value;
   let p = document.getElementById('password').value;
 
   if(u === "admin" && p === "admin@123"){
-    alert("Login Successful!");
+    // Balance ko save karke second page pe le jao
+    localStorage.setItem("balance", 10000);
     window.location.href = "trading.html";
   } else {
     document.getElementById('error').innerText = "Wrong Username or Password!";
   }
 }
 
-// 2. TRADING LOGIC
+// ========== SECOND PAGE - TRADING ==========
 let price = 100;
 let balance = 10000;
 let active = false;
 let trend = 1;
 
-// Chart Algorithm - Har 1 sec price change
+// Page khulte hi purana balance lao
+if(document.getElementById('balance') != null){
+  let saved = localStorage.getItem("balance");
+  if(saved != null){
+    balance = parseInt(saved);
+    document.getElementById('balance').innerText = balance;
+  }
+}
+
+// CHART - Har 1 sec price change
 setInterval(()=>{
   if(document.getElementById('price') == null) return;
 
@@ -30,7 +40,7 @@ setInterval(()=>{
   document.getElementById('chart').innerText = change > 0 ? "📈 UP" : "📉 DOWN";
 },1000);
 
-// Trade Algorithm
+// TRADE - UP / DOWN
 function trade(dir){
   if(active){
     alert("Ek trade chal rahi hai!");
@@ -44,8 +54,12 @@ function trade(dir){
   }
 
   active = true;
-  balance -= amt;
+
+  // YAHI PE AMOUNT DECREASE HOGA
+  balance = balance - amt;
   document.getElementById('balance').innerText = balance;
+  localStorage.setItem("balance", balance);
+  alert("₹" + amt + " Trade me lag gaya! Balance ab: ₹" + balance);
 
   let entry = price;
   let left = 30;
@@ -64,95 +78,20 @@ function trade(dir){
 
       if(win){
         let profit = amt * 1.8;
-        balance += profit;
-        document.getElementById('history').innerHTML = "<div>" + dir + " WIN +₹" + (profit - amt) + "</div>" + document.getElementById('history').innerHTML;
+        balance = balance + profit;
+        document.getElementById('balance').innerText = balance;
+        localStorage.setItem("balance", balance);
+        document.getElementById('history').innerHTML = "<div>" + dir + " WIN +₹" + (profit - amt) + " | Balance: ₹" + balance + "</div>" + document.getElementById('history').innerHTML;
+        alert("WIN! ₹" + (profit - amt) + " Profit mila. Balance: ₹" + balance);
       } else {
-        document.getElementById('history').innerHTML = "<div>" + dir + " LOSS -₹" + amt + "</div>" + document.getElementById('history').innerHTML;
+        // Haare to balance kam hi rahega, wapas nahi aayega
+        document.getElementById('history').innerHTML = "<div>" + dir + " LOSS -₹" + amt + " | Balance: ₹" + balance + "</div>" + document.getElementById('history').innerHTML;
+        alert("LOSS! ₹" + amt + " gaya. Balance: ₹" + balance);
       }
 
       if(balance < 100){
         balance = 10000;
-        alert("Balance khatam! 10000 fir se mil gaya");
-      }
-
-      document.getElementById('balance').innerText = balance;
-      document.getElementById('timer').innerText = "No Active Trade";
-    }
-  },1000);
-}
-// SK BINARY - script.js
-
-// 1. LOGIN - Login ke baad trading.html khulega
-function login(){
-  let u = document.getElementById('username').value;
-  let p = document.getElementById('password').value;
-
-  if(u === "admin" && p === "admin@123"){
-    window.location.href = "trading.html";
-  } else {
-    document.getElementById('error').innerText = "Wrong Username or Password!";
-  }
-}
-
-// 2. TRADING VARIABLES
-let price = 100;
-let balance = 10000;
-let active = false;
-let trend = 1;
-
-// 3. CHART - Har 1 sec price change
-setInterval(()=>{
-  if(document.getElementById('price') == null) return;
-
-  if(Math.random() < 0.05) trend = trend * -1;
-  let change = (Math.random() - 0.48) * 1.2 + (trend * 0.15);
-  price = price + change;
-  document.getElementById('price').innerText = price.toFixed(2);
-  document.getElementById('chart').innerText = change > 0 ? "📈 UP" : "📉 DOWN";
-},1000);
-
-// 4. TRADE - UP / DOWN
-function trade(dir){
-  if(active){
-    alert("Ek trade chal rahi hai!");
-    return;
-  }
-
-  let amt = parseInt(document.getElementById('amount').value);
-  if(amt > balance){
-    alert("Balance kam hai!");
-    return;
-  }
-
-  active = true;
-  balance -= amt;
-  document.getElementById('balance').innerText = balance;
-
-  let entry = price;
-  let left = 30;
-
-  let timer = setInterval(()=>{
-    document.getElementById('timer').innerText = "Trade: " + dir + " | Entry: " + entry.toFixed(2) + " | Time: " + left + "s";
-    left--;
-
-    if(left < 0){
-      clearInterval(timer);
-      active = false;
-
-      let win = false;
-      if(dir == 'UP' && price > entry) win = true;
-      if(dir == 'DOWN' && price < entry) win = true;
-
-      if(win){
-        let profit = amt * 1.8;
-        balance += profit;
-        document.getElementById('history').innerHTML = "<div>" + dir + " WIN +₹" + (profit - amt) + "</div>" + document.getElementById('history').innerHTML;
-      } else {
-        document.getElementById('history').innerHTML = "<div>" + dir + " LOSS -₹" + amt + "</div>" + document.getElementById('history').innerHTML;
-      }
-
-      if(balance < 100){
-        balance = 10000;
+        localStorage.setItem("balance", balance);
         alert("Balance khatam! 10000 fir se mil gaya");
       }
 
