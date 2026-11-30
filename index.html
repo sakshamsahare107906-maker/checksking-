@@ -36,3 +36,36 @@ function login(){
 </script>
 </body>
 </html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Trading - SK Binary</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="top">
+  <div><b>SK BINARY</b></div>
+  <div>Balance: ₹<span id="balance">10000</span></div>
+</div>
+
+<div class="trade-box">
+  <div id="price">100.00</div>
+  <div id="chart">📈</div>
+  <div id="timer">No Active Trade</div>
+  <br>
+  Amount:
+  <select id="amount">
+    <option>100</option>
+    <option>500</option>
+    <option>1000</option>
+  </select>
+  <br><br>
+  <button class="up" onclick="trade('UP')">⬆ UP</button>
+  <button class="down" onclick="trade('DOWN')">⬇ DOWN</button>
+  <h3>History</h3>
+  <div id="history"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
