@@ -1,321 +1,398 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-<title>Login - SK Binary</title>
-<link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SK LOAN - Apply Now</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f6f8fb}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
+.logo{font-size:22px;font-weight:800}
+.logo span{color:#2563eb}
+.hero{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;padding:35px 20px 50px;text-align:center}
+.hero h1{font-size:28px;line-height:1.3}
+.hero p{opacity:0.9;margin-top:10px;font-size:14px}
+.box{background:#fff;max-width:420px;margin:-25px auto 20px;padding:22px;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,0.12)}
+.box h2{text-align:center;font-size:20px}
+.box p{text-align:center;font-size:13px;color:#666;margin:6px 0 15px}
+label{font-size:13px;font-weight:700;display:block;margin-top:12px}
+input,select{width:100%;padding:12px;margin-top:5px;border:1px solid #ddd;border-radius:12px;font-size:15px;outline:none}
+input:focus,select:focus{border-color:#2563eb}
+.btn{width:100%;padding:14px;background:#16a34a;color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:800;margin-top:18px;cursor:pointer}
+.note{text-align:center;font-size:12px;color:#888;margin-top:12px;line-height:1.5}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 20px 20px;max-width:600px;margin:0 auto}
+.card{background:#fff;padding:14px;border-radius:14px}
+.card h4{font-size:14px}
+.card p{font-size:12px;color:#666;margin-top:4px}
+</style>
 </head>
 <body>
-<div class="box">
-<h2>SK BINARY</h2>
-<p>Demo Login</p>
-<input type="text" id="username" placeholder="Username">
-<input type="password" id="password" placeholder="Password">
-<button onclick="login()">Login</button>
-<div id="error"></div>
-<p style="font-size:12px; color:#888; margin-top:15px;">Demo ID: admin | Pass: admin@123</p>
-</div>
-<script src="script.js"></script>
-</body>
-</html><!DOCTYPE html>
-<html>
-<head>
-<title>Trading - SK Binary</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
+
 <div class="top">
-<div><b>SK BINARY</b></div>
-<div>Balance: ₹<span id="balance">10000</span></div>
+<div class="logo">SK <span>LOAN</span></div>
+<div style="font-size:13px;font-weight:600">📞 Help: 9 AM - 9 PM</div>
 </div>
 
-<div class="trade-box">
-<div id="price">100.00</div>
-<div id="chart">📈</div>
-<div id="timer">No Active Trade</div>
-<br>
-Amount:
-<select id="amount">
-<option>100</option>
-<option>500</option>
-<option>1000</option>
-<option>5000</option>
-</select>
-<br><br>
-<button class="up" onclick="trade('UP')">⬆ UP</button>
-<button class="down" onclick="trade('DOWN')">⬇ DOWN</button>
-<br><br>
-<button onclick="window.location.href='index.html'" style="padding:8px 20px; background:#333; color:white; border:none; border-radius:8px; cursor:pointer;">Logout</button>
-<h3>History</h3>
-<div id="history"></div>
+<div class="hero">
+<h1>₹10,000 - ₹5 Lakh Tak<br>Instant Personal Loan</h1>
+<p>5 Minute me Approval • Zero Paperwork • Direct Bank Transfer</p>
 </div>
-<script src="script.js"></script>
+
+<div class="box">
+<h2>Loan Ke Liye Apply Kare</h2>
+<p>Sirf 30 Second me form bhare</p>
+
+<form onsubmit="submitForm(event)">
+
+<label>Pura Naam *</label>
+<input type="text" id="name" placeholder="Ex: Rahul Sharma" required>
+
+<label>Mobile Number *</label>
+<input type="tel" id="mobile" placeholder="10 Digit Mobile Number" maxlength="10" pattern="[0-9]{10}" required>
+
+<label>City / Pincode *</label>
+<input type="text" id="city" placeholder="Ex: Pune - 411019" required>
+
+<label>Kitna Loan Chahiye? *</label>
+<select id="amount" required>
+<option value="">Select Kare</option>
+<option>₹10,000 - ₹50,000</option>
+<option>₹50,000 - ₹1,00,000</option>
+<option>₹1,00,000 - ₹2,00,000</option>
+<option>₹2,00,000 - ₹5,00,000</option>
+</select>
+
+<label>Kis Kaam Ke Liye Loan Chahiye? *</label>
+<select id="purpose" required>
+<option value="">Select Kare</option>
+<option>Personal Kaam</option>
+<option>Business</option>
+<option>Bike / Car</option>
+<option>Education</option>
+<option>Medical / Emergency</option>
+<option>Home Repair</option>
+</select>
+
+<label>Monthly Income *</label>
+<select id="income" required>
+<option value="">Select Kare</option>
+<option>₹10,000 - ₹20,000</option>
+<option>₹20,000 - ₹35,000</option>
+<option>₹35,000 - ₹50,000</option>
+<option>₹50,000 Se Jyada</option>
+</select>
+
+<label>Job Type *</label>
+<select id="job" required>
+<option value="">Select Kare</option>
+<option>Private Job</option>
+<option>Government Job</option>
+<option>Business / Self Employed</option>
+<option>Daily Wage / Other</option>
+</select>
+
+<button class="btn" type="submit">Check Eligibility →</button>
+<p class="note">🔒 Aapki info 100% safe hai.<br>Hum Aadhar / PAN / OTP kabhi nahi mangte.</p>
+
+</form>
+</div>
+
+<div class="cards">
+<div class="card"><h4>💰 Personal Loan</h4><p>₹10k - ₹5 Lakh, 5 min approval.</p></div>
+<div class="card"><h4>⚡ Fast Process</h4><p>Apply ke 5 min me call aayega.</p></div>
+<div class="card"><h4>📄 Documents</h4><p>Baad me Bank ke official app me lagenge.</p></div>
+<div class="card"><h4>🔒 100% Safe</h4><p>Koi OTP / Password nahi manga jayega.</p></div>
+</div>
+
+<script>
+function submitForm(e){
+  e.preventDefault();
+  let name = document.getElementById('name').value;
+  alert("Dhanyavad " + name + "! Aapki request mil gayi. Hum aapko jaldi call karenge.");
+}
+</script>
+
 </body>
-</html>body{
-    background:#0b0e11;
-    color:white;
-    font-family:Arial, sans-serif;
+</html>/* SK LOAN - Premium Aesthetic CSS */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+
+*{
     margin:0;
     padding:0;
+    box-sizing:border-box;
+    font-family:'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
 }
+
+body{
+    background:#eef2f7;
+    color:#0f172a;
+    min-height:100vh;
+    background-image:
+    radial-gradient(800px 400px at 10% 0%, rgba(37,99,235,0.12) 0%, transparent 60%),
+    radial-gradient(700px 400px at 90% 10%, rgba(14,165,233,0.12) 0%, transparent 60%);
+}
+
+/* ===== TOP BAR - Glass ===== */
 .top{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:15px 20px;
-    background:#151a21;
-    font-size:18px;
-    font-weight:bold;
-    border-bottom:1px solid #222;
+    padding:14px 20px;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(0,0,0,0.06);
+    position:sticky;
+    top:0;
+    z-index:100;
 }
-#balance{
-    color:#00ff88;
-    font-size:22px;
+
+.logo{
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:-0.5px;
+    font-family:'Plus Jakarta Sans', sans-serif;
 }
-.box{
-    background:#151a21;
-    padding:30px;
-    border-radius:15px;
-    width:320px;
+
+.logo span{
+    background:linear-gradient(90deg,#2563eb,#0ea5e9);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+}
+
+.top div:last-child{
+    background:#eff6ff;
+    border:1px solid #dbeafe;
+    color:#1e40af;
+    padding:7px 12px;
+    border-radius:50px;
+    font-size:12px !important;
+    font-weight:700 !important;
+}
+
+/* ===== HERO - Premium Gradient ===== */
+.hero{
+    background:linear-gradient(135deg,#0f172a 0%,#1e40af 45%,#2563eb 70%,#0ea5e9 100%);
+    color:#fff;
+    padding:42px 20px 70px;
     text-align:center;
-    margin:80px auto;
-    box-shadow:0 0 20px rgba(0,255,136,0.2);
-    border:1px solid #222;
+    position:relative;
+    overflow:hidden;
 }
-.box h2{
-    color:#00ff88;
-    font-size:28px;
-    margin:0;
-    letter-spacing:2px;
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:300px;
+    height:300px;
+    background:rgba(255,255,255,0.12);
+    border-radius:50%;
+    top:-100px;
+    right:-100px;
+    filter:blur(10px);
 }
-.box p{
-    color:#aaa;
-    font-size:14px;
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(0,255,136,0.15);
+    border-radius:50%;
+    bottom:-80px;
+    left:-50px;
+    filter:blur(10px);
 }
-.box input{
-    width:90%;
-    padding:12px;
-    margin:10px 0;
-    border:1px solid #333;
-    border-radius:8px;
-    font-size:16px;
-    background:#0b0e11;
-    color:white;
-    outline:none;
-}
-.box input:focus{
-    border-color:#00ff88;
-}
-.box button{
-    width:100%;
-    padding:12px;
-    background:#00c853;
-    color:white;
-    border:none;
-    border-radius:8px;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-top:10px;
-}
-#error{
-    color:#ff1744;
-    margin-top:10px;
-    font-size:14px;
-}
-.trade-box{
-    text-align:center;
-    padding:20px;
-}
-#price{
-    font-size:42px;
-    font-weight:bold;
-    margin:10px 0;
-}
-#chart{
+
+.hero h1{
     font-size:30px;
-    height:50px;
+    line-height:1.25;
+    font-weight:900;
+    letter-spacing:-0.8px;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    position:relative;
+    z-index:2;
 }
-#timer{
-    color:#ffca28;
-    font-size:16px;
-    margin:10px 0;
-    font-weight:bold;
+
+.hero p{
+    opacity:0.92;
+    margin-top:12px;
+    font-size:14px;
+    line-height:1.5;
+    position:relative;
+    z-index:2;
+    background:rgba(255,255,255,0.15);
+    display:inline-block;
+    padding:7px 14px;
+    border-radius:50px;
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.2);
 }
-select{
-    padding:10px 15px;
-    font-size:16px;
-    border-radius:8px;
-    background:#151a21;
-    color:white;
-    border:1px solid #333;
-    outline:none;
-}
-.up{
-    padding:15px 40px;
-    font-size:20px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    margin:10px;
-    background:#00c853;
-    color:white;
-    font-weight:bold;
-}
-.down{
-    padding:15px 40px;
-    font-size:20px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    margin:10px;
-    background:#ff1744;
-    color:white;
-    font-weight:bold;
-}
-#history{
-    margin-top:15px;
-    font-size:15px;
-    color:#ccc;
-}
-#history div{
-    background:#151a21;
-    padding:8px;
-    margin:5px auto;
-    width:280px;
-    border-radius:8px;
-    border:1px solid #222;
-}body{
-    background:#0b0e11;
-    color:white;
-    font-family:Arial, sans-serif;
-    margin:0;
-    padding:0;
-}
-.top{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:15px 20px;
-    background:#151a21;
-    font-size:18px;
-    font-weight:bold;
-    border-bottom:1px solid #222;
-}
-#balance{
-    color:#00ff88;
-    font-size:22px;
-}
+
+/* ===== MAIN BOX - Floating Glass Card ===== */
 .box{
-    background:#151a21;
-    padding:30px;
-    border-radius:15px;
-    width:320px;
-    text-align:center;
-    margin:80px auto;
-    box-shadow:0 0 20px rgba(0,255,136,0.2);
-    border:1px solid #222;
+    background:rgba(255,255,255,0.98);
+    max-width:430px;
+    margin:-35px auto 22px;
+    padding:26px 22px;
+    border-radius:26px;
+    box-shadow:
+    0 25px 50px rgba(15,23,42,0.18),
+    0 0 0 1px rgba(255,255,255,0.8) inset;
+    position:relative;
+    z-index:10;
 }
+
 .box h2{
-    color:#00ff88;
-    font-size:28px;
-    margin:0;
-    letter-spacing:2px;
-}
-.box p{
-    color:#aaa;
-    font-size:14px;
-}
-.box input{
-    width:90%;
-    padding:12px;
-    margin:10px 0;
-    border:1px solid #333;
-    border-radius:8px;
-    font-size:16px;
-    background:#0b0e11;
-    color:white;
-    outline:none;
-}
-.box input:focus{
-    border-color:#00ff88;
-}
-.box button{
-    width:100%;
-    padding:12px;
-    background:#00c853;
-    color:white;
-    border:none;
-    border-radius:8px;
-    font-size:18px;
-    font-weight:bold;
-    cursor:pointer;
-    margin-top:10px;
-}
-#error{
-    color:#ff1744;
-    margin-top:10px;
-    font-size:14px;
-}
-.trade-box{
     text-align:center;
-    padding:20px;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-0.5px;
+    font-family:'Plus Jakarta Sans', sans-serif;
 }
-#price{
-    font-size:42px;
-    font-weight:bold;
-    margin:10px 0;
+
+.box p{
+    text-align:center;
+    font-size:13px;
+    color:#64748b;
+    margin:7px 0 18px;
 }
-#chart{
-    font-size:30px;
-    height:50px;
+
+/* ===== LABEL + INPUT - Modern ===== */
+label{
+    font-size:12.5px;
+    font-weight:700;
+    display:block;
+    margin-top:14px;
+    color:#334155;
+    letter-spacing:0.2px;
 }
-#timer{
-    color:#ffca28;
-    font-size:16px;
-    margin:10px 0;
-    font-weight:bold;
-}
-select{
-    padding:10px 15px;
-    font-size:16px;
-    border-radius:8px;
-    background:#151a21;
-    color:white;
-    border:1px solid #333;
-    outline:none;
-}
-.up{
-    padding:15px 40px;
-    font-size:20px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    margin:10px;
-    background:#00c853;
-    color:white;
-    font-weight:bold;
-}
-.down{
-    padding:15px 40px;
-    font-size:20px;
-    border:none;
-    border-radius:10px;
-    cursor:pointer;
-    margin:10px;
-    background:#ff1744;
-    color:white;
-    font-weight:bold;
-}
-#history{
-    margin-top:15px;
+
+input, select{
+    width:100%;
+    padding:13px 14px;
+    margin-top:6px;
+    border:1.5px solid #e2e8f0;
+    border-radius:14px;
     font-size:15px;
-    color:#ccc;
+    outline:none;
+    background:#f8fafc;
+    color:#0f172a;
+    transition:all 0.25s ease;
+    appearance:none;
+    -webkit-appearance:none;
 }
-#history div{
-    background:#151a21;
-    padding:8px;
-    margin:5px auto;
-    width:280px;
-    border-radius:8px;
-    border:1px solid #222;
+
+input:focus, select:focus{
+    border-color:#2563eb;
+    background:#fff;
+    box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+    transform:translateY(-1px);
 }
+
+input::placeholder{
+    color:#94a3b8;
+}
+
+select{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 14px center;
+    cursor:pointer;
+}
+
+/* ===== BUTTON - Premium Gradient + Glow ===== */
+.btn{
+    width:100%;
+    padding:15px;
+    background:linear-gradient(90deg,#16a34a,#22c55e);
+    color:#fff;
+    border:none;
+    border-radius:16px;
+    font-size:16px;
+    font-weight:800;
+    margin-top:20px;
+    cursor:pointer;
+    box-shadow:0 12px 25px rgba(22,163,74,0.35);
+    transition:all 0.2s ease;
+    letter-spacing:0.2px;
+}
+
+.btn:active{
+    transform:scale(0.97);
+    box-shadow:0 5px 15px rgba(22,163,74,0.3);
+}
+
+.note{
+    text-align:center;
+    font-size:12px;
+    color:#94a3b8;
+    margin-top:14px;
+    line-height:1.6;
+    background:#f8fafc;
+    padding:10px;
+    border-radius:12px;
+    border:1px dashed #e2e8f0;
+}
+
+/* ===== SMALL CARDS ===== */
+.cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    padding:0 20px 22px;
+    max-width:600px;
+    margin:0 auto;
+}
+
+.card{
+    background:#fff;
+    padding:16px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(15,23,42,0.06);
+    border:1px solid rgba(0,0,0,0.03);
+    transition:0.2s;
+}
+
+.card:active{
+    transform:scale(0.98);
+}
+
+.card h4{
+    font-size:14px;
+    font-weight:800;
+}
+
+.card p{
+    font-size:12px;
+    color:#64748b;
+    margin-top:5px;
+    line-height:1.5;
+}
+
+/* ===== TRUST BADGE STRIP ===== */
+.box::after{
+    content:"⭐ 4.9 Rated • 50,000+ Happy Customers";
+    display:block;
+    text-align:center;
+    font-size:11px;
+    font-weight:600;
+    color:#f59e0b;
+    margin-top:14px;
+}
+
+/* ===== MOBILE FIX ===== */
+@media(max-width:480px){
+    .hero h1{font-size:27px}
+    .box{margin-left:14px;margin-right:14px;max-width:none}
+    .cards{padding-left:14px;padding-right:14px}
+}<div class="top">
+<div class="logo">SK <span>LOAN</span></div>
+<a href="https://wa.me/919579775627?text=Hi%20Saksham%2C%20Mujhe%20Loan%20Chahiye" style="background:#16a34a;color:#fff;padding:9px 14px;border-radius:50px;text-decoration:none;font-size:13px;font-weight:700">WhatsApp Karo</a>
+</div><a href="tel:9579775627" style="display:block;text-align:center;margin-top:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;padding:12px;border-radius:14px;text-decoration:none;font-weight:700;font-size:14px">📞 Saksham Sahare ko Call Karo - 9579775627</a>
+
+<a href="https://wa.me/919579775627?text=Hi%20Saksham%2C%20Mujhe%20Loan%20Chahiye" style="display:block;text-align:center;margin-top:8px;background:#dcfce7;border:1px solid #bbf7d0;color:#166534;padding:12px;border-radius:14px;text-decoration:none;font-weight:700;font-size:14px">💬 WhatsApp Pe Baat Karo</a>
